@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Short polling</h1>
+    <div id="data"></div>
+    <button id="stopPolling">Stop polling</button>
+    <script>
+      let intervalId;
+      async function getData() {
+        try {
+          const response = await fetch("/getData");
+          const data = await response.json();
+          document.getElementById("data").innerHTML = data.data;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+      function shortPolling() {
+        intervalId = setInterval(() => {
+          getData();
+        }, 5000);
+      }
+      function stopPolling() {
+        clearInterval(intervalId);
+        document.getElementById("data").innerHTML += " (Polling stopped)";
+      }
+      getData()
+      shortPolling();
+      document
+        .getElementById("stopPolling")
+        .addEventListener("click", stopPolling);
+    </script>
+  </body>
+</html>
